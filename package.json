@@ -1,0 +1,20 @@
+{
+  "name": "goofish-publish-time",
+  "version": "1.0.0",
+  "description": "闲鱼 PC 网页版商品详情页精确发布时间与老货擦亮识别浏览器扩展（Manifest V3 双世界隔离 · 零额外请求 · 零风控触发）",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/test_parser.cjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "goofish",
+    "xianyu",
+    "chrome-extension",
+    "edge-extension",
+    "manifest-v3",
+    "mtop"
+  ]
+}

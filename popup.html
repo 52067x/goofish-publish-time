@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>闲鱼商品发布时间助手</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 14px 16px;
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1f2329;
+      background: #ffffff;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f1f3;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 600;
+    }
+    .card {
+      background: #f7f8fa;
+      border: 1px solid #ebedf0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 5px 0;
+      line-height: 1.4;
+    }
+    .k {
+      color: #646a73;
+      flex-shrink: 0;
+    }
+    .v {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #646a73;
+      line-height: 1.5;
+    }
+    .btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d0d5dd;
+      background: #111827;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <span class="title">闲鱼发布时间助手</span>
+    <span class="tag" id="statusTag">就绪</span>
+  </div>
+  <div class="card" id="detailCard">
+    <div class="row"><span class="k">当前页面</span><span class="v" id="itemId">检测中…</span></div>
+    <div class="row"><span class="k">首次发布</span><span class="v" id="pubTime">--</span></div>
+    <div class="row"><span class="k">上架时长</span><span class="v" id="relAge">--</span></div>
+    <div class="row"><span class="k">最近擦亮/编辑</span><span class="v" id="updTime">--</span></div>
+    <div class="row"><span class="k">发布地区</span><span class="v" id="city">--</span></div>
+  </div>
+  <button class="btn" id="copyBtn" style="display:none;">一键复制发布时间与商品 ID</button>
+  <div class="hint" id="hintBox">打开任意 <code>goofish.com/item?id=...</code> 商品页，价格下方会自动显示精确到秒的发布时间。</div>
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

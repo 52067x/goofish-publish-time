@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "闲鱼商品发布时间助手 (Goofish Publish Time)",
+  "short_name": "闲鱼发布时间",
+  "version": "1.0.0",
+  "description": "打开闲鱼网页版商品详情页即自动显示精确到秒的首次发布时间、相对上架时长与最近擦亮/修改时间（零额外请求、零风控风险）。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.goofish.com/*",
+    "https://h5.m.goofish.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "闲鱼商品发布时间助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.goofish.com/*",
+        "https://h5.m.goofish.com/*"
+      ],
+      "js": [
+        "page_hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.goofish.com/*",
+        "https://h5.m.goofish.com/*"
+      ],
+      "js": [
+        "parser.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ]
+}
